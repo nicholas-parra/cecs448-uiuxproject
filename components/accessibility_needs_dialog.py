@@ -24,28 +24,30 @@ class AccessibilityNeedsDialog:
         ),
     ]
 
-    def __init__(self, on_done):
+    def __init__(self, on_done, selected=None):
         self.on_done = on_done # Callback to modify Plan Trip page when "Done" is clicked
-        self.selected = set() # Set of persisted selections
+        self.selected = set(selected or []) # Set of persisted selections
         self.draft = set() # Set of current selections, which are persisted on confirmation
         
         self.__create_content()
 
     def __create_content(self):
         with ui.dialog() as self.dialog:
-            with ui.card().classes('w-3/4 md:max-w-full rounded-2xl bg-white p-4'):
-                ui.label('Select Accessibility Needs').classes('w-full text-center font-bold')
+            with ui.card().classes('w-full max-w-lg gap-3'):
+                ui.label('Select accessibility needs').classes('section-title')
 
                 self.search = ui.input(
-                    placeholder='Search for accessibility needs',
+                    label='Search accessibility needs',
+                    placeholder='For example: wheelchair',
                     on_change=self.__update_shown_options,
                 ).props('outlined dense').classes('w-full')
 
                 self.options_container = ui.column().classes('w-full max-h-1/2 overflow-y-auto gap-1')
 
                 with ui.row().classes('w-full justify-end gap-2'):
+                    ui.button('Cancel', on_click=self.dialog.close).props('outline')
                     ui.button('Clear', on_click=self.__clear).props('outline')
-                    ui.button('Done', on_click=self.__done).classes('!bg-gray-800 text-white')
+                    ui.button('Done', on_click=self.__done)
 
         self.__update_shown_options() # Populate with *all* needs (no search input value)
 
@@ -68,21 +70,18 @@ class AccessibilityNeedsDialog:
                     self.draft.discard(name)
 
             if not matches:
-                ui.label('No matching needs.').classes('text-gray-500 p-2')
+                ui.label('No matching needs.').classes('muted p-2')
 
             for name, description in matches:
-                with ui.row().classes('w-full items-start gap-2 py-2'):
+                with ui.row().classes('w-full items-start gap-2 py-1 no-wrap'):
                     ui.checkbox(
+                        text=name,
                         value=name in self.draft,
                         # Added item=name parameter to properly create closure for callback
                         on_change=lambda e, item=name: toggle_selection(item, e.value)
                     )
 
-                    with ui.column().classes('gap-0'):
-                        ui.label(name).classes('font-semibold')
-                        ui.label(description).classes(
-                            'text-sm text-gray-500'
-                        )
+                    ui.label(description).classes('small muted pt-2')
 
     # Called from *outside* by PlanTrip ('+ Add Accessibility Need' button)
     # Allows us to reopen dialog without having to reinitialize
@@ -93,8 +92,8 @@ class AccessibilityNeedsDialog:
         self.dialog.open()
 
     def remove_need(self, need):
-        print(need)
-        self.selected.remove(need)
+        self.selected.discard(need)
+        self.on_done(self.selected)
 
     # Clear selections and update checkboxes
     def __clear(self):
