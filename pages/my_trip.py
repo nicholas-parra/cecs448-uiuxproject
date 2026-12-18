@@ -60,7 +60,7 @@ class MyTripPage:
 
         with ui.row().classes('w-full items-stretch gap-4 flex-col lg:flex-row'):
 
-            with ui.card().classes('w-full lg:w-5/12 bg-gray-300') as self.left_card:
+            with ui.card().classes('solo-panel w-full lg:w-5/12 bg-gray-300') as self.left_card:
                 # This is where the ui for viewing ride information is going
                 with ui.column().classes('w-full'):
                     # Steppers that show the user how far along they are in the process
@@ -508,7 +508,7 @@ class MyTripPage:
         # Ends the trip, clears the reservation and goes back to Plan Trip
         ui.button('Done', on_click=self.reset_reservation) \
             .props('no-caps unelevated') \
-            .classes('w-full !bg-gray-700 text-white')
+            .classes('solo-primary w-full text-white')
 
     def build_boarding(self) -> None:
         res = self.reservation
@@ -550,7 +550,7 @@ class MyTripPage:
 
             ui.button("I'm On Board", on_click=self.confirm_boarded) \
                 .props('no-caps unelevated') \
-                .classes('flex-1 !bg-gray-700 text-white')
+                .classes('solo-primary flex-1 text-white')
 
 
     # Status Update --> Cancel Trip --> Cancel Dialog --> Confirm Cancellation pressed

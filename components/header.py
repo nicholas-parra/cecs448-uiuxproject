@@ -7,7 +7,7 @@ def logout():
 # Helper function to determine what page we're on in order to gray it out
 def _tab(label: str, route: str, is_current: bool):
     has_reservation = bool(app.storage.user.get('reservation', ''))
-    should_outline = " !outline-2 outline-gray-400" if is_current else ""
+    should_outline = " solo-current !bg-blue-700 !text-white !opacity-100" if is_current else " !bg-gray-300 !text-gray-700"
 
     # Grays out the current tab while leaving the other to still be navigable
     if is_current or \
@@ -15,13 +15,13 @@ def _tab(label: str, route: str, is_current: bool):
         (route == '/my-trip' and not has_reservation):
         return ui.button(label) \
             .props('unelevated no-caps disable') \
-            .classes("rounded-full !bg-gray-400 !text-gray-600 p-1.5 lg:pl-4 lg:pr-4 " \
+            .classes("solo-nav rounded-full p-1.5 lg:pl-4 lg:pr-4 " \
                      "text-[0.625rem] lg:text-sm" + should_outline)
 
     return ui.button(label, on_click=lambda: ui.navigate.to(route)) \
         .props('unelevated no-caps') \
-        .classes("rounded-full !bg-sky-300 !text-gray-900 p-1.5 lg:pl-4 lg:pr-4 " \
-                 "text-[0.625rem] lg:text-sm" + should_outline)
+        .classes("solo-nav rounded-full !bg-white !text-gray-900 p-1.5 lg:pl-4 lg:pr-4 " \
+                 "text-[0.625rem] lg:text-sm")
 
 # Case that users tries to go to my trip without having already booked a trip
 # def no_reservation_dialog():
@@ -50,7 +50,7 @@ def create_header(page_name: str):
 
     username = app.storage.user.get('username')
 
-    with ui.header(elevated=True).classes('flex justify-around items-center px-0 lg:px-16 py-2 lg:py-4 text-gray-900 bg-violet-300'):
+    with ui.header(elevated=True).classes('solo-header flex justify-around items-center px-0 lg:px-16 py-2 lg:py-4 text-gray-900 bg-violet-300'):
         # App "logo"
         # with ui.row().classes('flex-1 justify-start items-center'):
         ui.icon("departure_board").classes('flex-1 text-5xl lg:text-6xl')
@@ -70,7 +70,7 @@ def create_header(page_name: str):
                 #     dialog = no_reservation_dialog()
                 #     ui.button('My Trip', on_click=dialog.open) \
                 #         .props('unelevated no-caps') \
-                #         .classes("px-4 rounded-full !bg-sky-300 !text-gray-900")
+                #         .classes("px-4 solo-nav rounded-full")
 
 
         # Help/Logout
@@ -94,7 +94,7 @@ def create_header(page_name: str):
                 with ui.row().classes("items-center gap-1"):
                     _tab('Help', '/help', on_help_page)
                     ui.button('Log Out', on_click=logout) \
-                        .classes("rounded-full !bg-sky-300 !text-gray-900 text-[0.625rem] lg:text-sm "
+                        .classes("solo-nav rounded-full !bg-white !text-gray-900 text-[0.625rem] lg:text-sm "
                                  + "p-1.5 lg:pl-4 lg:pr-4 text-nowrap") \
                         .props('unelevated no-caps')
             else:

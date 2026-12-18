@@ -33,8 +33,8 @@ class PlanTripPage:
 
         with ui.row().classes('w-full items-stretch gap-4 flex-col lg:flex-row'):
             # Trip details form card
-            with ui.card().classes('w-full lg:w-5/12 bg-gray-300 justify-between'):
-                ui.label('Trip Details').classes('text-xl font-bold')
+            with ui.card().classes('solo-panel w-full lg:w-5/12 bg-gray-300 justify-between'):
+                ui.label('Trip Details').classes('solo-section-title text-xl font-bold')
 
                 # Trip date/Arrival Time
                 with ui.row().classes('w-full'):
@@ -71,14 +71,14 @@ class PlanTripPage:
                     self.accessibility_dialog.selected = set(self.form['accessibility_needs'])
                     self.update_accessibility_summary(self.accessibility_dialog.selected)
 
-                ui.label("(Use My Location simulates a location feature and always returns 'The Outpost Grill')")
+                ui.label("(Use My Location simulates a location feature and always returns 'The Outpost Grill')").classes("solo-note")
                 # Current Location
                 with ui.column().classes('w-full gap-1'):
                     ui.label('Current Location').classes('text-sm font-bold')
 
                     with ui.row() \
-                    .classes('w-full gap-2 pr-1 flex-nowrap trip-field items-center') \
-                    .style('border: 1px solid rgba(0, 0, 0, 0.24);'):
+                    .classes('solo-location-field w-full gap-2 pr-1 flex-nowrap trip-field items-center') \
+                    .style('border: 1px solid var(--solo-border);'):
                         self.current_location = ui.select(
                             options=LOCATIONS,
                             label='Enter current location',
@@ -96,7 +96,7 @@ class PlanTripPage:
                             on_click=self.use_my_location
                         ) \
                         .props('outline rounded dense no-caps') \
-                        .classes('rounded-full whitespace-nowrap !bg-white')
+                        .classes('solo-field-action rounded-full whitespace-nowrap !bg-white')
 
                         ui.button(
                             text='Clear', 
@@ -104,17 +104,17 @@ class PlanTripPage:
                             on_click=lambda: self.current_location.set_value(None)
                         ) \
                         .props('outline rounded dense no-caps') \
-                        .classes('rounded-full whitespace-nowrap !bg-white')
+                        .classes('solo-field-action rounded-full whitespace-nowrap !bg-white')
 
                 # Destination
-                with ui.card().classes('w-full gap-3 bg-gray-400'):
+                with ui.card().classes('solo-subpanel w-full gap-3 bg-gray-400'):
                     # Field
                     with ui.column().classes('w-full gap-1'):
                         ui.label('Destination').classes('text-sm font-bold')
 
                         with ui.row() \
-                        .classes('w-full gap-2 pr-1 flex-nowrap trip-field items-center') \
-                        .style('border: 1px solid rgba(0, 0, 0, 0.24);'):
+                        .classes('solo-location-field w-full gap-2 pr-1 flex-nowrap trip-field items-center') \
+                        .style('border: 1px solid var(--solo-border);'):
                             self.destination = ui.select(
                                 options=DESTINATIONS,
                                 label='Search for destination',
@@ -133,7 +133,7 @@ class PlanTripPage:
                                 on_click=lambda: self.destination.set_value(None)
                             ) \
                             .props('outline rounded dense no-caps') \
-                            .classes('rounded-full whitespace-nowrap !bg-white')
+                            .classes('solo-field-action rounded-full whitespace-nowrap !bg-white')
 
                     with ui.column().classes('w-full gap-1'):
                         ui.label('Recent Destinations').classes('text-sm font-bold')
@@ -144,10 +144,10 @@ class PlanTripPage:
                     ui.button(
                         text='Find Rides',
                         on_click=self.search_rides,
-                    ).classes('rounded-lg')
+                    ).classes('solo-primary solo-wide rounded-lg')
 
             # Map card
-            self.trip_map = TripMap(self.form.get('current_location'), self.form.get('destination'))
+            self.trip_map = TripMap(self.form.get('current_location'), self.form.get('destination'), on_click=self.pick_stop)
 
         self.results = ui.column().classes('w-full gap-3')
 
@@ -192,6 +192,14 @@ class PlanTripPage:
                     color="white", 
                     on_click=lambda _, stop=stop: self.destination.set_value(stop)
                 )
+
+    def pick_stop(self, name: str) -> None:
+        ui.label(name).classes('text-base font-bold')
+        with ui.row().classes('gap-2 max-sm:flex-col'):
+            if name in LOCATIONS:
+                ui.button('Set current location', on_click=lambda: self.current_location.set_value(name)).props('outline dense no-caps').classes('solo-field-action px-2')
+            if name in DESTINATIONS:
+                ui.button('Set destination', on_click=lambda: self.destination.set_value(name)).props('outline dense no-caps').classes('solo-field-action px-2')
 
     def change_current_location(self, location: str | None) -> None:
         self.form['current_location'] = location

@@ -46,7 +46,7 @@ class HelpPage:
         ui.add_css(help_page_style)
 
         # Main assistance card
-        with ui.card().classes('w-[95%] self-center items-center rounded-lg p-8 gap-4 mt-4 bg-gray-300'):
+        with ui.card().classes('solo-panel w-[95%] self-center items-center rounded-lg p-8 gap-4 mt-4 bg-gray-300'):
             # Page title
             ui.label('Request Assistance').classes(
                 'text-3xl font-bold flex-1'
@@ -69,4 +69,4 @@ class HelpPage:
 
             # Confirm assistance request
             ui.button('Confirm Request', on_click=self._confirm_request ) \
-            .classes('w-full text-md md:text-xl rounded-lg flex-1')
+            .classes('solo-primary w-full text-md md:text-xl rounded-lg flex-1')

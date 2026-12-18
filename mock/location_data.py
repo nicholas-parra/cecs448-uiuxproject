@@ -16,7 +16,6 @@ LOCATIONS = [
 ]
 
 DESTINATIONS = [
-    'Academic Services', 
     'Engineering 3', 
     'Hillside Commons', 
     'Hillside Dining Hall', 

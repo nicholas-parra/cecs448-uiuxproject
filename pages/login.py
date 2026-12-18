@@ -28,10 +28,10 @@ class LoginPage:
         ui.add_css(login_page_style)
 
         with ui.column().classes('login-page'):
-            with ui.card(align_items="center").classes('header-card !rounded-xl !bg-slate-500 shadow-xl/50'):
-                ui.label('SoloTranspo').classes('text-4xl')
+            with ui.card(align_items="center").classes('solo-login-heading header-card !rounded-xl'):
+                ui.label('SoloTranspo').classes('text-4xl font-bold')
 
-            with ui.card(align_items="center").classes('login-card'):
+            with ui.card(align_items="center").classes('solo-panel login-card'):
                 ui.label('Log In').classes('text-2xl font-bold')                
                 ui.label("(The functionality of authentication is out of scope for this assignment; any credentials will suffice)")
 
@@ -47,11 +47,11 @@ class LoginPage:
                             password_toggle_button=True
                         ).props('outlined')
 
-                ui.button('Log In', on_click=self.__log_in).classes('login-button text-3xl shadow-lg/30')
+                ui.button('Log In', on_click=self.__log_in).classes('solo-primary login-button text-3xl')
                 ui.label("(The functionality of account creation is out of scope for this assignment)")
                 ui.button('Create Account').classes('create-button !bg-slate-500 shadow-lg/30').disable()
 
-            with ui.card(align_items="center").classes('login-card'):
+            with ui.card(align_items="center").classes('solo-panel login-card'):
                 ui.label('No account? Click here to enter as a guest!').classes('text-center text-gray-500')
-                ui.button('Continue as Guest', on_click=self.__continue_as_guest).classes('guest-button shadow-lg/30')
+                ui.button('Continue as Guest', on_click=self.__continue_as_guest).classes('solo-primary guest-button')
 
